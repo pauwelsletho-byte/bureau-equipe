@@ -310,7 +310,9 @@ const tick = atom({ plugin: 'myco-equipe', key: 'tick' } as const, 0)
 const reports = atom({ plugin: 'myco-equipe', key: 'reports' } as const, {})
 const open = atom({ plugin: 'myco-equipe', key: 'open' } as const, '')
 
-const norm = (t: string) => (NAMES.includes(t) ? t : 'autre')
+// les agents fournis par le plugin s'appellent « myco-equipe:testeur » : on garde le nom après les deux-points
+const bare = (t: string) => t.slice(t.lastIndexOf(':') + 1)
+const norm = (t: string) => (NAMES.includes(bare(t)) ? bare(t) : 'autre')
 function act(e: Record<string, unknown>): string {
   const s = (k: string) => (typeof e[k] === 'string' ? (e[k] as string) : '')
   const what = s('description') || s('command') || s('file_path').split('/').pop() || s('pattern') || s('query') || s('url')
@@ -392,7 +394,7 @@ export const register: Register = on => {
   on('agent.spawn', async ($, e, next) => {
     // un agent générique qui joue un rôle en réunion (« Réunion : testeur ») prend la place de ce rôle
     const role = REUNION.test(e.description || '') ? NAMES.find(k => (e.description || '').split(/[\s:·]+/).includes(k)) : undefined
-    const n = NAMES.includes(e.subagentType || '') ? e.subagentType! : role ?? norm(e.subagentType || '')
+    const n = NAMES.includes(bare(e.subagentType || '')) ? bare(e.subagentType || '') : role ?? 'autre'
     await change($, (t, now) => {
       const m0 = t[n]!, m: Member = { ...m0, busy: m0.busy + 1, desc: e.description || '', acts: [], icon: 'pense', start: now, end: undefined, status: undefined, debrief: false }
       if (m0.busy) return { ...t, [n]: m }

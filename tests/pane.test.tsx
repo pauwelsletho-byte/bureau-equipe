@@ -128,3 +128,13 @@ test('en réunion, un agent générique qui joue un rôle (« Réunion : trieur 
   expect(svg.includes('gardien-archi · Qualité\nEn réunion')).toBe(true)
   await ui.unmount()
 })
+
+test('les agents du plugin (« myco-equipe:trieur ») vont à leur propre bureau', async ($, on) => {
+  const clock = mock.clock(on)
+  on('agent.spawn', () => ({ model: 'm', agentId: 'p1' }))
+  await $.agent.spawn({ subagentType: 'myco-equipe:trieur', description: 'Trie les mails', prompt: 'x' } as any)
+  await clock.advance(60000)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect((await svgOf(ui)).includes('trieur · Courrier\nAu travail')).toBe(true)
+  await ui.unmount()
+})
