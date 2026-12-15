@@ -193,6 +193,7 @@ function decor(): string {
   rectG(g, 4, 18, 22, 22, '#6B4A33'); for (const sy of [22, 29, 36]) { rectG(g, 5, sy - 3, 20, 3, '#3F7FBF'); rectG(g, 9, sy - 3, 3, 3, '#D9534F'); rectG(g, 16, sy - 3, 2, 3, '#F0C24B'); rectG(g, 5, sy, 20, 1, '#4A3324') }
   rectG(g, 30, 50, 44, 10, '#8E3B3B'); rectG(g, 31, 51, 42, 8, '#A44C4C'); stamp(g, 84, 26, PLANT)
   stamp(g, 206, 22, PLANT); stamp(g, 274, 22, PLANT) // entrée
+  stamp(g, 182, 22, PLANT) // bureau de Claude (0.4.2 : test de mise à jour)
   // pause : comptoir, machine à café, canapé, petites tables, plantes
   rectG(g, 112, 234, 40, 7, '#8A5B3D'); rectG(g, 112, 234, 40, 2, '#B07A52'); rectG(g, 118, 231, 6, 3, '#E8E8E8')
   rectG(g, 204, 232, 10, 13, '#3A3A3A'); rectG(g, 206, 234, 6, 3, '#7FD36B'); rectG(g, 207, 239, 4, 4, '#222222')
