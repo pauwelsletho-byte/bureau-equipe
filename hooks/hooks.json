@@ -1,1 +1,17 @@
-{ "modules": ["./register.tsx"] }
+{
+  "modules": ["./register.tsx"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Le contexte vient d'être résumé. Avant de continuer, lance l'agent myco-equipe:documentaliste : passe-lui ce qui a été fait depuis sa dernière mise à jour (d'après le résumé), pour qu'il mette à jour le « où on en est » du CLAUDE.md du projet. Dis-le à Letho en une ligne.\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

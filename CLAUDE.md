@@ -18,7 +18,8 @@ Les agents servent pour n'importe quel projet de Letho. Une fiche (`agents/`) ne
 - 0.5.0 : les agents sont dans le plugin (`agents/`), et le bureau reconnaît leur nom `myco-equipe:…`.
 - Bureau 0.4.2 : table ronde à 22 places, plantes, bureaux en or (Opus) et en argent (Sonnet), trajets par les couloirs, image simple à la bonne taille (le cadre survolable coupait l'image et prenait une mauvaise taille).
 - 0.5.3 : fiches modifiées après la 1re grande réunion (voir le commit). Choix de Letho : le facteur seul note l'envoi ; le gardien signale un calcul d'argent hors `Argent`, le comptable le vérifie ; lieu fermé = `perdu` + `stop`, hors zone = gardé avec une note.
-- 0.6.0 : fiches génériques, avec tous les points validés de la réunion. MycoApp-by-TST et prospection-tst ont leur section « Pour les agents » (branches `claude/wizardly-goldberg-kfrcts`) : à mettre sur `main` AVANT le plugin.
+- 0.6.0 : fiches génériques, avec tous les points validés de la réunion. MycoApp-by-TST et prospection-tst ont leur section « Pour les agents » (sur leur `main`). MycoApp : tous les tests navigateur passent par `ouvrir.cjs` (sauf `recolte-numeros`), règle d'arrondi écrite (norme EN 16931).
+- 0.6.1 : après chaque résumé de contexte, un rappel (hook `SessionStart` « compact » dans `hooks/hooks.json`) demande de lancer le documentaliste, qui met à jour le « où on en est » du projet (il la crée si elle manque).
 - `/reunion` : lance toute l'équipe en même temps, chacun propose comment rendre les autres plus utiles ; synthèse validée avec Letho avant tout changement.
 
 ## Étapes suivantes, dans l'ordre
